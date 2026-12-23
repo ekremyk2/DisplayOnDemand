@@ -1,4 +1,4 @@
-// DisplaySwap: USB-C monitors start as power only; a popup or the menu bar turns the picture on.
+// DisplayOnDemand: USB-C monitors start as power only; a popup or the menu bar turns the picture on.
 import AppKit
 import IOKit
 import ServiceManagement
@@ -114,7 +114,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         guard setEnabledFn != nil, listFn != nil else {
             let alert = NSAlert()
-            alert.messageText = "DisplaySwap does not work on this macOS version"
+            alert.messageText = "DisplayOnDemand does not work on this macOS version"
             alert.informativeText = "macOS no longer offers the call that turns a display off."
             NSApp.activate(ignoringOtherApps: true)
             alert.runModal()
@@ -181,8 +181,8 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func updateIcon() {
         let online = onlineDisplays()
         let anyOn = monitors.contains { $0.displayID.map(online.contains) ?? false }
-        let (symbol, label) = monitors.isEmpty ? ("cable.connector", "DisplaySwap: no USB-C monitor")
-            : anyOn ? ("display", "DisplaySwap: monitor and power") : ("bolt.fill", "DisplaySwap: power only")
+        let (symbol, label) = monitors.isEmpty ? ("cable.connector", "DisplayOnDemand: no USB-C monitor")
+            : anyOn ? ("display", "DisplayOnDemand: monitor and power") : ("bolt.fill", "DisplayOnDemand: power only")
         guard statusItem.button?.toolTip != label else { return }
         statusItem.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: label)
         statusItem.button?.toolTip = label
@@ -258,7 +258,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let login = menu.addItem(withTitle: "Launch at Login", action: #selector(toggleLogin), keyEquivalent: "")
         login.target = self
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
-        menu.addItem(withTitle: "Quit DisplaySwap", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit DisplayOnDemand", action: #selector(NSApplication.terminate), keyEquivalent: "q")
     }
 
     @objc private func menuChoice(_ item: NSMenuItem) {
