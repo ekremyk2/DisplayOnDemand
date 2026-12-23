@@ -14,7 +14,7 @@ Needs an Apple silicon Mac, macOS 14 or later, and Xcode or its command line too
 ./build.sh
 ```
 
-This creates `DisplaySwap.app`, signed for local use. Set `SIGN_ID` to a certificate name to sign with your own.
+This creates `DisplaySwap.app`, signed with the Developer ID certificate in your keychain. To use another certificate, set `SIGN_ID` to its name. Without one, `SIGN_ID=- ./build.sh` signs for your own Mac only.
 
 ## Limits
 

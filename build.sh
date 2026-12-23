@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds DisplaySwap.app next to this script. Set SIGN_ID to a certificate name, or leave unset for local-only signing.
+# Builds DisplaySwap.app next to this script. Signs with your Developer ID certificate; set SIGN_ID to use another.
 set -euo pipefail
 cd "$(dirname "$0")"
 app=DisplaySwap.app
@@ -21,5 +21,5 @@ cat > "$app/Contents/Info.plist" <<'P'
 P
 swiftc -O -swift-version 5 -target arm64-apple-macosx14.0 main.swift -o "$app/Contents/MacOS/DisplaySwap"
 "$app/Contents/MacOS/DisplaySwap" --self-test
-codesign --force --options runtime --timestamp=none --sign "${SIGN_ID:--}" "$app"
+codesign --force --options runtime --timestamp --sign "${SIGN_ID:-Developer ID Application}" "$app"
 codesign --verify --strict "$app" && echo "Built $PWD/$app"
